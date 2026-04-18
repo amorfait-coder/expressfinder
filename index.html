@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expression Search</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="home-state">
+        <!-- Header for Results state -->
+        <header id="results-header" class="hidden">
+            <div class="logo small-logo" onclick="resetSearch()">
+                <span class="g-blue">E</span><span class="g-red">x</span><span class="g-yellow">p</span><span class="g-blue">r</span><span class="g-green">e</span><span class="g-red">s</span><span class="g-blue">s</span>
+            </div>
+            <div class="search-bar-container small-search-bar">
+                <svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="search-icon"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path></svg>
+                <input type="text" id="top-search-input" placeholder="Search expressions..." autocomplete="off">
+                <button class="clear-button" id="top-clear-button" onclick="clearTopSearch()">
+                    <svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content for Home state -->
+        <main id="main-content">
+            <div class="logo-container">
+                <div class="logo large-logo">
+                    <span class="g-blue">E</span><span class="g-red">x</span><span class="g-yellow">p</span><span class="g-blue">r</span><span class="g-green">e</span><span class="g-red">s</span><span class="g-blue">s</span>
+                </div>
+            </div>
+            <div class="search-container">
+                <div class="search-bar-wrapper">
+                    <svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="search-icon"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path></svg>
+                    <input type="text" id="main-search-input" placeholder="Search for English or Korean expressions..." autocomplete="off">
+                </div>
+                <div class="search-buttons">
+                    <button onclick="performSearchFromMain()">Search</button>
+                    <button onclick="showAll()">I'm Feeling Lucky</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Results Container -->
+        <div id="results-container" class="hidden">
+            <div id="results-count" class="results-stats"></div>
+            <div id="search-results"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
